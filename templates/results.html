@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<div class="container">
+<h1>Recommendations for: {{ student_type }}</h1>
+<p>Your input: <em>{{ profile }}</em></p>
+
+
+{% if results %}
+<div class="results">
+{% for r in results %}
+<div class="card">
+<h3>{{ r.title }}</h3>
+<p><strong>Degrees:</strong> {{ r.degrees }}</p>
+<p><strong>Funds:</strong> {{ r.funds }}</p>
+<p><strong>Location:</strong> {{ r.location }}</p>
+<p><strong>Eligible Countries:</strong> {{ r.eligible_countries }}</p>
+<p><strong>Score:</strong> {{ "%.3f"|format(r.score if r.score else 0) }}</p>
+
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p>No recommendations found.</p>
+{% endif %}
+
+
+<p><a href="/">Back to Home</a></p>
+</div>
+</body>
+</html>

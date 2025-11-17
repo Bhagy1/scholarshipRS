@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Scholarships</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<div class="container">
+
+<h1>Scholarships — Indian Students</h1>
+
+<form action="/recommend" method="POST">
+    <input type="hidden" name="student_type" value="Indian">
+
+    <!-- Degree -->
+    <label for="degree">Degree / Course:</label>
+    <input type="text" id="degree" name="degree" required>
+
+    <!-- Marks -->
+    <label for="marks">Marks / CGPA:</label>
+    <input type="text" id="marks" name="marks" required>
+
+    <!-- Category -->
+    <label for="category">Category (General / OBC / SC / ST):</label>
+    <input type="text" id="category" name="category">
+
+    <!-- Family Income -->
+    <label for="income">Family Annual Income:</label>
+    <input type="text" id="income" name="income">
+
+    <!-- Interests -->
+    <label for="interests">Your Interests / Field:</label>
+    <input type="text" id="interests" name="interests">
+
+    <!-- Combine all into one details field for model input -->
+    <input type="hidden" id="details" name="details">
+
+    <!-- Number of results -->
+    <label for="top_k">Number of results:</label>
+    <input type="number" name="top_k" id="top_k" value="7" min="1" max="20">
+
+    <button type="submit" class="btn-primary" onclick="combineDetails()">Get Recommendations</button>
+</form>
+
+<p><a href="/">Back to Home</a></p>
+
+</div>
+
+<script>
+function combineDetails() {
+    let degree = document.getElementById("degree").value;
+    let marks = document.getElementById("marks").value;
+    let category = document.getElementById("category").value;
+    let income = document.getElementById("income").value;
+    let interests = document.getElementById("interests").value;
+
+    let fullDetails =
+        "Degree: " + degree + "; " +
+        "Marks: " + marks + "; " +
+        "Category: " + category + "; " +
+        "Income: " + income + "; " +
+        "Interests: " + interests;
+
+    document.getElementById("details").value = fullDetails;
+}
+</script>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>

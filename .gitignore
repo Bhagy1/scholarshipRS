@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+models/*.pkl
+*.pkl
+data/*.csv
+.env
+instance/
